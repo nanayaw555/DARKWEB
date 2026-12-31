@@ -2,7 +2,9 @@
   "name": "darknet-c2",
   "version": "6.6.6",
   "description": "Telegram C2 | WhatsApp/SMS Bomber | Evil Twin | Multi-Vector",
-  "main": "server.js",
+  "main": "engines": {
+  "node": "22.x"
+}
   "scripts": {
     "start": "node server.js",
     "pm2": "pm2 start server.js --name darknet-c2 --max-memory-restart 512M",
