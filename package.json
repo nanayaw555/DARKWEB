@@ -5,7 +5,7 @@
 "main": "server.js",
   "engines": {
   "node": "22.x"
-  }
+  },
 "scripts": {
 "start": "node server.js",
 "pm2": "pm2 start server.js --name darknet-c2 --max-memory-restart 512M",
