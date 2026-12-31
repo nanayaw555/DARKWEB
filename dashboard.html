@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💀 Darknet C2 — Command Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-skull">💀</span>
+                <div>DARKNET<br><small>C2 v6.6.6</small></div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-panel="overview">📊 Overview</a>
+                <a href="#" class="nav-item" data-panel="attacks">⚔️ Attack Panel</a>
+                <a href="#" class="nav-item" data-panel="victims">🎯 Victims</a>
+                <a href="#" class="nav-item" data-panel="malware">🦠 Malware Lab</a>
+                <a href="#" class="nav-item" data-panel="logs">📋 Live Log</a>
+                <a href="#" class="nav-item" data-panel="settings">⚙️ Settings</a>
+            </nav>
+            <div class="sidebar-status">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">ONLINE</span>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h2 id="panelTitle">📊 System Overview</h2>
+                </div>
+                <div class="topbar-right">
+                    <span class="badge" id="uptimeBadge">Uptime: 0h 0m</span>
+                    <span class="badge danger" id="activeAttacksBadge">Active: 0</span>
+                    <span class="badge warn" id="victimCountBadge">Victims: 0</span>
+                </div>
+            </header>
+
+            <!-- OVERVIEW PANEL -->
+            <section class="panel active" id="panel-overview">
+                <div class="grid-4">
+                    <div class="card stat-card">
+                        <div class="stat-icon">💻</div>
+                        <div class="stat-body">
+                            <span class="stat-title">CPU Load</span>
+                            <span class="stat-value" id="cpuValue">0%</span>
+                            <div class="bar"><div class="bar-fill red" id="cpuBar"></div></div>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon">🧠</div>
+                        <div class="stat-body">
+                            <span class="stat-title">RAM</span>
+                            <span class="stat-value" id="ramValue">0%</span>
+                            <div class="bar"><div class="bar-fill blue" id="ramBar"></div></div>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon">📡</div>
+                        <div class="stat-body">
+                            <span class="stat-title">Network TX</span>
+                            <span class="stat-value" id="netTxValue">0 MB</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-body">
+                            <span class="stat-title">Attacks Today</span>
+                            <span class="stat-value" id="attacksToday">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2 mt-20">
+                    <div class="card">
+                        <h3>📈 Attack Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-row"><span>WhatsApp Sent</span><span id="ovWhatsApp">0</span></div>
+                            <div class="stat-row"><span>SMS Sent</span><span id="ovSms">0</span></div>
+                            <div class="stat-row"><span>WiFi Victims</span><span id="ovWifi">0</span></div>
+                            <div class="stat-row"><span>Malware Deployed</span><span id="ovMalware">0</span></div>
+                            <div class="stat-row"><span>Credentials Stolen</span><span id="ovCreds">0</span></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>🖥 Server Info</h3>
+                        <div class="stats-grid">
+                            <div class="stat-row"><span>Hostname</span><span id="siHostname">-</span></div>
+                            <div class="stat-row"><span>Public IP</span><span id="siIp">-</span></div>
+                            <div class="stat-row"><span>Platform</span><span id="siPlatform">-</span></div>
+                            <div class="stat-row"><span>WhatsApp</span><span id="siWhatsApp">⏳</span></div>
+                            <div class="stat-row"><span>Telegram</span><span id="siTelegram">✅</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ATTACK PANEL -->
+            <section class="panel" id="panel-attacks">
+                <div class="card mb-20">
+                    <h3>⚔️ Launch Attack</h3>
+                    <div class="attack-form">
+                        <select id="attackType" class="input">
+                            <option value="sms">💬 SMS Bomb</option>
+                            <option value="whatsapp">📱 WhatsApp Spam</option>
+                        </select>
+                        <input type="text" id="attackNumber" class="input" placeholder="+233XXXXXXXXX">
+                        <input type="number" id="attackCount" class="input" value="50" min="1" max="500">
+                        <button class="btn btn-red" onclick="launchAttack()">🚀 LAUNCH</button>
+                        <button class="btn btn-dark" onclick="stopAll()">🛑 STOP ALL</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>📡 WiFi Evil Twin</h3>
+                    <p style="color:#888;margin-bottom:12px;">Creates rogue "FREE WIFI" AP with captive portal + malware injection</p>
+                    <button class="btn btn-red" id="wifiBtn" onclick="toggleWifi()">📡 Start Evil Twin</button>
+                </div>
+                <div class="card mt-20">
+                    <h3>🦠 Quick Malware Build</h3>
+                    <select id="malwareType" class="input" style="width:200px;display:inline-block;margin-right:10px;">
+                        <option value="all">All Platforms</option>
+                        <option value="ps1">PowerShell (Windows)</option>
+                        <option value="exe">EXE Dropper (Windows)</option>
+                        <option value="apk">APK Trojan (Android)</option>
+                    </select>
+                    <button class="btn btn-purple" onclick="buildMalware()">🔨 Build</button>
+                </div>
+                <div class="card mt-20">
+                    <h3>📊 Active Attacks</h3>
+                    <div id="activeAttacksList">
+                        <p style="color:#555;">No active attacks</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VICTIMS PANEL -->
+            <section class="panel" id="panel-victims">
+                <div class="card">
+                    <h3>🎯 Compromised Devices <span style="color:#888;font-size:12px;">(Last 200)</span></h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>IP Address</th>
+                                    <th>Device</th>
+                                    <th>Location</th>
+                                    <th>Payload</th>
+                                    <th>Data</th>
+                                </tr>
+                            </thead>
+                            <tbody id="victimsTableBody">
+                                <tr><td colspan="6" style="color:#555;text-align:center;">No victims recorded</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MALWARE LAB -->
+            <section class="panel" id="panel-malware">
+                <div class="card">
+                    <h3>🦠 Malware Payload Lab</h3>
+                    <p style="color:#888;">Generate obfuscated payloads for multiple platforms</p>
+                    <button class="btn btn-purple mt-10" onclick="buildMalware()">Generate All Payloads</button>
+                    <div id="malwareResults" class="mt-20"></div>
+                </div>
+            </section>
+
+            <!-- LOGS -->
+            <section class="panel" id="panel-logs">
+                <div class="card">
+                    <h3>📋 Live Activity Log</h3>
+                    <div class="log-container" id="logContainer">
+                        <div class="log-entry"><span class="log-time">--:--:--</span> System initialized...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="panel" id="panel-settings">
+                <div class="card">
+                    <h3>⚙️ Configuration</h3>
+                    <div class="stats-grid">
+                        <div class="stat-row"><span>Bot Token</span><span>••••••••</span></div>
+                        <div class="stat-row"><span>Chat ID</span><span id="setChatId">-</span></div>
+                        <div class="stat-row"><span>Owner Phone</span><span id="setOwnerPhone">-</span></div>
+                        <div class="stat-row"><span>SMS Gateway</span><span id="setSms">-</span></div>
+                        <div class="stat-row"><span>WhatsApp</span><span id="setWa">-</span></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
